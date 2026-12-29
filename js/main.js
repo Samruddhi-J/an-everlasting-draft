@@ -68,7 +68,7 @@ function sanitizeArticleHTML(html) {
     "blockquote",
     "ul", "ol", "li",
     "a", "br", "hr",
-    "code", "pre", "div"
+    "code", "pre", "div", "span"
   ]);
 
   const blockedTags = new Set([
@@ -115,6 +115,10 @@ function sanitizeArticleHTML(html) {
           node.getAttribute("href"),
           window.location.href
         );
+
+      if (url.username || url.password) {
+      return element;
+    }
 
         if (url.protocol === "http:" || url.protocol === "https:") {
           element.href = url.href;
@@ -229,32 +233,38 @@ function openEntry(entryId, addHistory = true) {
     sanitizeArticleHTML(entry.content)
   );
 
+// Previous and next article navigation.
+
 const previousButton =
   document.getElementById("previousArticle");
 
 const nextButton =
   document.getElementById("nextArticle");
 
+// Entries are sorted newest-first.
 previousButton.disabled =
   index === publishedEntries.length - 1;
 
 nextButton.disabled = index === 0;
 
+// Previous = older article.
 previousButton.onclick = () => {
   if (index < publishedEntries.length - 1) {
     openEntry(publishedEntries[index + 1].id);
   }
 };
 
+// Next = newer article.
 nextButton.onclick = () => {
   if (index > 0) {
     openEntry(publishedEntries[index - 1].id);
   }
 };
+}
 
 function closeEntry(addHistory = true) {
   if (addHistory && location.hash.startsWith("#article/")) {
-    history.pushState(
+    history.replaceState(
       null,
       "",
       location.pathname + location.search
@@ -290,6 +300,12 @@ function handleRoute() {
 
 window.addEventListener("popstate", handleRoute);
 window.addEventListener("hashchange", handleRoute);
+
+const savedTheme = localStorage.getItem("sj-theme");
+
+if (savedTheme === "dark" || savedTheme === "light") {
+  document.documentElement.dataset.theme = savedTheme;
+}
 
     function updateThemeButton() {
       const dark =
