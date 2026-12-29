@@ -1,22 +1,27 @@
     // Public journal entries.
     // Add new entries at the top of this array.
 
-    const entries = [
-      {
-        date: "2027-01-01",
-        category: "Reflections",
-        title: "The year I decided to remember",
-        excerpt: "Some beginnings don't need a grand announcement. Sometimes, all they need is a blank page.",
-        content: "This is where your first journal entry will go."
-      },
-      {
-        date: "2027-01-05",
-        category: "Curiosity",
-        title: "An unfinished list of dreams",
-        excerpt: "Astronomy, computer science, writing, entrepreneurship... where do I even begin?",
-        content: "Write your reflections here."
-      }
-    ];
+    
+const entries = [
+  {
+    id: "the-year-i-decided-to-remember",
+    date: "2027-01-01",
+    category: "Personal Reflections",
+    title: "The year I decided to remember",
+    excerpt: "Some beginnings don't need a grand announcement. Sometimes, all they need is a blank page.",
+    content: "This is where your first journal entry will go.",
+    published: true
+  },
+  {
+    id: "an-unfinished-list-of-dreams",
+    date: "2027-01-05",
+    category: "Curiosity",
+    title: "An unfinished list of dreams",
+    excerpt: "Astronomy, computer science, writing, entrepreneurship... where do I even begin?",
+    content: "Write your reflections here.",
+    published: false
+  }
+];
 
     const entriesContainer = document.getElementById("entries");
 
