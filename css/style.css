@@ -352,6 +352,58 @@
 .article-content pre {
   padding: 16px;
   overflow-x: auto;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+
+/* Article navigation */
+
+.article-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.article-nav-btn {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--accent);
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.article-nav-btn:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.article-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 420px) {
+  .article-navigation {
+    flex-wrap: wrap;
+  }
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Nested code-block styling */
+
+.article-content pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
 }
