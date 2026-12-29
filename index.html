@@ -55,7 +55,107 @@
         <span class="eyebrow">The journal</span>
       </div>
 
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal journal by SJ. Thoughts, discoveries, dreams and everything in between.">
+  <title>An Everlasting Draft</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+</head>
+  
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">SJ</a>
+
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#journal">Journal</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <button class="theme-btn" id="themeToggle"
+                aria-label="Switch colour theme">
+          ☾
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="container hero">
+    <p class="eyebrow">A journal of thoughts & discoveries</p>
+
+    <h1>To Future SJ,<br>
+      <em>Much seen of life, and much more to see ahead</em>
+    </h1>
+
+    <p class="hero-description">
+      For remembering big dreams to small moments, passion, discoveries, and everything in between.
+    </p>
+
+    <p class="signature">
+      From the depths of imagination to the limits of universe.
+    </p>
+  </section>
+
+  <main class="container">
+    <section id="journal">
+      <div class="section-heading">
+        <h2>Recent entries</h2>
+        <span class="eyebrow">The journal</span>
+      </div>
+
       <div id="entries"></div>
+
+<section id="articleView" class="article-view" hidden>
+  <button id="backToJournal" class="back-btn">
+    ← Back to journal
+  </button>
+
+  <article>
+    <p id="articleDate" class="entry-date"></p>
+    <h2 id="articleTitle"></h2>
+    <div id="articleContent" class="article-content"></div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">A little introduction</p>
+      <h2>Hello, I'm SJ.</h2>
+
+      <p>
+        A curious mind with too many interests and
+        countless things left to explore. I love learning,
+        writing, dreaming and discovering things I didn't
+        know existed yesterday.
+      </p>
+
+      <p style="margin-top: 12px">
+        This journal is my attempt to remember the journey,
+        one entry at a time.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="quote">
+        "Somewhere between who I was and who I'll become."
+      </p>
+      <p>© 2027 · Written with curiosity by SJ.</p>
+    </div>
+  </footer>
+  
+  <script src="js/main.js" defer></script>
+  
+</body>
+</html>
     </section>
 
     <section class="about" id="about">
