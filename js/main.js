@@ -34,28 +34,43 @@ const entries = [
         });
     }
 
-    function renderEntries() {
-      const sorted = [...entries].sort(
-        (a, b) => b.date.localeCompare(a.date)
-      );
+    
+function renderEntries() {
+  // Display only published entries.
+  const publishedEntries = entries
+    .filter(entry => entry.published === true)
+    .sort((a, b) => b.date.localeCompare(a.date));
 
-      entriesContainer.innerHTML = sorted.map((entry, index) => `
-        <article class="entry">
-          <p class="entry-date">
-            ${formatDate(entry.date)} · ${entry.category}
-          </p>
+  // Handle an empty journal.
+  if (publishedEntries.length === 0) {
+    entriesContainer.textContent =
+      "No entries have been published yet. Check back soon!";
+    return;
+  }
 
-          <h3>${entry.title}</h3>
+  // Generate the journal entries.
+  entriesContainer.replaceChildren();
 
-          <p>${entry.excerpt}</p>
+  publishedEntries.forEach(entry => {
+    const article = document.createElement("article");
+    article.className = "entry";
 
-          <a class="read-more" href="#"
-             onclick="openEntry(${index}); return false;">
-            Read entry →
-          </a>
-        </article>
-      `).join("");
-    }
+    const date = document.createElement("p");
+    date.className = "entry-date";
+    date.textContent =
+      `${formatDate(entry.date)} · ${entry.category}`;
+
+    const title = document.createElement("h3");
+    title.textContent = entry.title;
+
+    const excerpt = document.createElement("p");
+    excerpt.textContent = entry.excerpt;
+
+    article.append(date, title, excerpt);
+    entriesContainer.appendChild(article);
+  });
+}
+
 
     function openEntry(index) {
       const sorted = [...entries].sort(
