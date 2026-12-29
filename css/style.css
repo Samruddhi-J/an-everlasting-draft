@@ -240,3 +240,39 @@
         padding: 24px;
       }
     }
+
+
+.article-view {
+  padding: 15px 0;
+}
+
+.article-view[hidden] {
+  display: none;
+}
+
+.back-btn {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--accent);
+  padding: 9px 16px;
+  border-radius: 30px;
+  margin-bottom: 40px;
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--bg);
+}
+
+.article-view h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 15px 0 30px;
+}
+
+.article-content {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
