@@ -44,6 +44,7 @@ const entries = [
 ];
 
     const entriesContainer = document.getElementById("entries");
+    const toggle = document.getElementById("themeToggle");
 
     function formatDate(dateString) {
       return new Date(dateString + "T12:00:00")
@@ -185,15 +186,38 @@ function renderEntries() {
   });
 }
 
-function openEntry(entryId) {
-  const entry = entries.find(
-    item => item.id === entryId && item.published === true
+function getPublishedEntries() {
+  return entries
+    .filter(entry => entry.published === true)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function openEntry(entryId, addHistory = true) {
+  const publishedEntries = getPublishedEntries();
+
+  const index = publishedEntries.findIndex(
+    entry => entry.id === entryId
   );
 
-  if (!entry) return;
+  if (index === -1) {
+    closeEntry(false);
+    return;
+  }
+
+  const entry = publishedEntries[index];
+
+  if (addHistory) {
+    history.pushState(
+      null,
+      "",
+      `#article/${encodeURIComponent(entry.id)}`
+    );
+  }
 
   entriesContainer.hidden = true;
-  document.getElementById("articleView").hidden = false;
+
+  const articleView = document.getElementById("articleView");
+  articleView.hidden = false;
 
   document.getElementById("articleDate").textContent =
     `${formatDate(entry.date)} · ${entry.category}`;
@@ -202,30 +226,70 @@ function openEntry(entryId) {
     entry.title;
 
   document.getElementById("articleContent").replaceChildren(
-  sanitizeArticleHTML(entry.content)
-);
+    sanitizeArticleHTML(entry.content)
+  );
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+const previousButton =
+  document.getElementById("previousArticle");
 
-function closeEntry() {
+const nextButton =
+  document.getElementById("nextArticle");
+
+previousButton.disabled =
+  index === publishedEntries.length - 1;
+
+nextButton.disabled = index === 0;
+
+previousButton.onclick = () => {
+  if (index < publishedEntries.length - 1) {
+    openEntry(publishedEntries[index + 1].id);
+  }
+};
+
+nextButton.onclick = () => {
+  if (index > 0) {
+    openEntry(publishedEntries[index - 1].id);
+  }
+};
+
+function closeEntry(addHistory = true) {
+  if (addHistory && location.hash.startsWith("#article/")) {
+    history.pushState(
+      null,
+      "",
+      location.pathname + location.search
+    );
+  }
+
   document.getElementById("articleView").hidden = true;
   entriesContainer.hidden = false;
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.getElementById("backToJournal").addEventListener(
-  "click",
-  closeEntry
-);
+function handleRoute() {
+  const hash = location.hash;
 
-    const toggle = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("sj-theme");
+  if (hash.startsWith("#article/")) {
+    let articleId;
 
-    if (savedTheme) {
-      document.documentElement.dataset.theme = savedTheme;
+    try {
+      articleId = decodeURIComponent(
+        hash.slice("#article/".length)
+      );
+    } catch {
+      closeEntry(false);
+      return;
     }
+
+    openEntry(articleId, false);
+  } else {
+    closeEntry(false);
+  }
+}
+
+window.addEventListener("popstate", handleRoute);
+window.addEventListener("hashchange", handleRoute);
 
     function updateThemeButton() {
       const dark =
@@ -251,3 +315,4 @@ document.getElementById("backToJournal").addEventListener(
 
     updateThemeButton();
     renderEntries();
+    handleRoute();
