@@ -9,7 +9,27 @@ const entries = [
     category: "Personal Reflections",
     title: "The year I decided to remember",
     excerpt: "Some beginnings don't need a grand announcement. Sometimes, all they need is a blank page.",
-    content: "This is where your first journal entry will go.",
+    content: `
+  <p>
+    Some beginnings don't need a grand announcement.
+    Sometimes, all they need is a blank page.
+  </p>
+
+  <h2>A new beginning</h2>
+
+  <p>
+    This is the beginning of a journey filled with
+    <strong>curiosity, discoveries and possibilities.</strong>
+  </p>
+
+  <blockquote>
+    Somewhere between who I was and who I'll become.
+  </blockquote>
+
+  <p>
+    And perhaps that's what makes this year special.
+  </p>
+`,
     published: true
   },
   {
@@ -34,6 +54,92 @@ const entries = [
         });
     }
 
+
+function sanitizeArticleHTML(html) {
+  const parsed = new DOMParser().parseFromString(
+    html,
+    "text/html"
+  );
+
+  const allowedTags = new Set([
+    "p", "h2", "h3", "h4",
+    "strong", "b", "em", "i",
+    "blockquote",
+    "ul", "ol", "li",
+    "a", "br", "hr",
+    "code", "pre", "div"
+  ]);
+
+  const blockedTags = new Set([
+    "script", "style", "iframe",
+    "object", "embed", "svg", "math",
+    "template", "form", "input",
+    "button", "textarea", "select",
+    "video", "audio", "source"
+  ]);
+
+  function cleanNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return document.createTextNode(node.textContent);
+    }
+
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      return document.createDocumentFragment();
+    }
+
+    const tag = node.tagName.toLowerCase();
+
+    // Remove dangerous elements and their contents.
+    if (blockedTags.has(tag)) {
+      return document.createDocumentFragment();
+    }
+
+    // Unwrap unsupported elements while preserving text.
+    if (!allowedTags.has(tag)) {
+      const fragment = document.createDocumentFragment();
+
+      node.childNodes.forEach(child => {
+        fragment.appendChild(cleanNode(child));
+      });
+
+      return fragment;
+    }
+
+    const element = document.createElement(tag);
+
+    // Only allow safe HTTP/HTTPS links.
+    if (tag === "a" && node.hasAttribute("href")) {
+      try {
+        const url = new URL(
+          node.getAttribute("href"),
+          window.location.href
+        );
+
+        if (url.protocol === "http:" || url.protocol === "https:") {
+          element.href = url.href;
+          element.target = "_blank";
+          element.rel = "noopener noreferrer";
+        }
+      } catch {
+        // Invalid URLs are ignored.
+      }
+    }
+
+    node.childNodes.forEach(child => {
+      element.appendChild(cleanNode(child));
+    });
+
+    return element;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  parsed.body.childNodes.forEach(node => {
+    fragment.appendChild(cleanNode(node));
+  });
+
+  return fragment;
+}
     
 function renderEntries() {
   // Display only published entries.
@@ -95,8 +201,9 @@ function openEntry(entryId) {
   document.getElementById("articleTitle").textContent =
     entry.title;
 
-  document.getElementById("articleContent").textContent =
-    entry.content;
+  document.getElementById("articleContent").replaceChildren(
+  sanitizeArticleHTML(entry.content)
+);
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
