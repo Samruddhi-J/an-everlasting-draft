@@ -66,23 +66,52 @@ function renderEntries() {
     const excerpt = document.createElement("p");
     excerpt.textContent = entry.excerpt;
 
-    article.append(date, title, excerpt);
+    const readButton = document.createElement("button");
+    readButton.className = "read-more";
+    readButton.textContent = "Read entry →";
+
+    readButton.addEventListener("click", () => {
+    openEntry(entry.id);
+});
+
+    article.append(date, title, excerpt, readButton);
     entriesContainer.appendChild(article);
   });
 }
 
+function openEntry(entryId) {
+  const entry = entries.find(
+    item => item.id === entryId && item.published === true
+  );
 
-    function openEntry(index) {
-      const sorted = [...entries].sort(
-        (a, b) => b.date.localeCompare(a.date)
-      );
+  if (!entry) return;
 
-      const entry = sorted[index];
+  entriesContainer.hidden = true;
+  document.getElementById("articleView").hidden = false;
 
-      alert(entry.title + "\n\n" + entry.content);
-    }
+  document.getElementById("articleDate").textContent =
+    `${formatDate(entry.date)} · ${entry.category}`;
 
-    // Theme toggle with saved preference.
+  document.getElementById("articleTitle").textContent =
+    entry.title;
+
+  document.getElementById("articleContent").textContent =
+    entry.content;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeEntry() {
+  document.getElementById("articleView").hidden = true;
+  entriesContainer.hidden = false;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("backToJournal").addEventListener(
+  "click",
+  closeEntry
+);
 
     const toggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("sj-theme");
