@@ -341,6 +341,10 @@ function handleRoute() {
 window.addEventListener("popstate", handleRoute);
 window.addEventListener("hashchange", handleRoute);
 
+document.getElementById("backToJournal").addEventListener("click", () => {
+  closeEntry();
+});
+
 const savedTheme = localStorage.getItem("sj-theme");
 
 if (savedTheme === "dark" || savedTheme === "light") {
