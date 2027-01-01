@@ -1,7 +1,3 @@
-    // Public journal entries.
-    // Add new entries at the top of this array.
-
-    
 const entries = [
   {
     id: "the-year-i-decided-to-remember",
@@ -90,12 +86,10 @@ function sanitizeArticleHTML(html) {
 
     const tag = node.tagName.toLowerCase();
 
-    // Remove dangerous elements and their contents.
     if (blockedTags.has(tag)) {
       return document.createDocumentFragment();
     }
 
-    // Unwrap unsupported elements while preserving text.
     if (!allowedTags.has(tag)) {
       const fragment = document.createDocumentFragment();
 
@@ -108,7 +102,6 @@ function sanitizeArticleHTML(html) {
 
     const element = document.createElement(tag);
 
-    // Only allow safe HTTP/HTTPS links.
     if (tag === "a" && node.hasAttribute("href")) {
       try {
         const url = new URL(
@@ -168,8 +161,12 @@ function renderEntries() {
 
     const date = document.createElement("p");
     date.className = "entry-date";
-    date.textContent =
-      `${formatDate(entry.date)} · ${entry.category}`;
+
+    const time = document.createElement("time");
+    time.dateTime = entry.date;
+    time.textContent = formatDate(entry.date);
+
+    date.append(time, ` · ${entry.category}`);
 
     const title = document.createElement("h3");
     title.textContent = entry.title;
@@ -177,13 +174,15 @@ function renderEntries() {
     const excerpt = document.createElement("p");
     excerpt.textContent = entry.excerpt;
 
-    const readButton = document.createElement("button");
+    const readButton = document.createElement("a");
     readButton.className = "read-more";
+    readButton.href = `#article/${encodeURIComponent(entry.id)}`;
     readButton.textContent = "Read entry →";
 
-    readButton.addEventListener("click", () => {
-    openEntry(entry.id);
-});
+    readButton.addEventListener("click", event => {
+     event.preventDefault();
+     openEntry(entry.id);
+  });
 
     article.append(date, title, excerpt, readButton);
     entriesContainer.appendChild(article);
@@ -233,28 +232,23 @@ function openEntry(entryId, addHistory = true) {
     sanitizeArticleHTML(entry.content)
   );
 
-// Previous and next article navigation.
-
 const previousButton =
   document.getElementById("previousArticle");
 
 const nextButton =
   document.getElementById("nextArticle");
 
-// Entries are sorted newest-first.
 previousButton.disabled =
   index === publishedEntries.length - 1;
 
 nextButton.disabled = index === 0;
 
-// Previous = older article.
 previousButton.onclick = () => {
   if (index < publishedEntries.length - 1) {
     openEntry(publishedEntries[index + 1].id);
   }
 };
 
-// Next = newer article.
 nextButton.onclick = () => {
   if (index > 0) {
     openEntry(publishedEntries[index - 1].id);
