@@ -39,6 +39,8 @@ const entries = [
   }
 ];
 
+let selectedCategory = "All";
+
     const entriesContainer = document.getElementById("entries");
     const toggle = document.getElementById("themeToggle");
 
@@ -181,21 +183,21 @@ function renderCategoryFilters() {
 }
 
 function renderEntries() {
-const publishedEntries = entries
-  .filter(entry => entry.published === true)
-  .filter(entry =>
-    selectedCategory === "All" ||
-    entry.category === selectedCategory
-  )
-  .sort((a, b) => b.date.localeCompare(a.date));
+  const publishedEntries = entries
+    .filter(entry => entry.published === true)
+    .filter(entry =>
+      selectedCategory === "All" ||
+      entry.category === selectedCategory
+    )
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  entriesContainer.replaceChildren();
 
   if (publishedEntries.length === 0) {
     entriesContainer.textContent =
       "No entries have been published yet. Check back soon!";
     return;
   }
-
-  entriesContainer.replaceChildren();
 
   publishedEntries.forEach(entry => {
     const article = document.createElement("article");
@@ -204,15 +206,9 @@ const publishedEntries = entries
     const date = document.createElement("p");
     date.className = "entry-date";
 
-    const readingTime = document.createElement("p");
-    readingTime.className = "entry-date";
-    readingTime.textContent = getReadingTime(entry.content);
-    article.append(date, title, excerpt, readingTime, readButton);
-
     const time = document.createElement("time");
     time.dateTime = entry.date;
     time.textContent = formatDate(entry.date);
-
     date.append(time, ` · ${entry.category}`);
 
     const title = document.createElement("h3");
@@ -221,17 +217,20 @@ const publishedEntries = entries
     const excerpt = document.createElement("p");
     excerpt.textContent = entry.excerpt;
 
+    const readingTime = document.createElement("p");
+    readingTime.className = "entry-date";
+    readingTime.textContent = getReadingTime(entry.content);
+
     const readButton = document.createElement("a");
     readButton.className = "read-more";
     readButton.href = `#article/${encodeURIComponent(entry.id)}`;
     readButton.textContent = "Read entry →";
-
     readButton.addEventListener("click", event => {
-     event.preventDefault();
-     openEntry(entry.id);
-  });
+      event.preventDefault();
+      openEntry(entry.id);
+    });
 
-    article.append(date, title, excerpt, readButton);
+    article.append(date, title, excerpt, readingTime, readButton);
     entriesContainer.appendChild(article);
   });
 }
