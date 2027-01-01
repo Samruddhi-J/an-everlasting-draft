@@ -43,6 +43,7 @@ let selectedCategory = "All";
 
     const entriesContainer = document.getElementById("entries");
     const toggle = document.getElementById("themeToggle");
+    const siteTitle = document.title;
 
     function formatDate(dateString) {
       return new Date(dateString + "T12:00:00")
@@ -254,6 +255,7 @@ function openEntry(entryId, addHistory = true) {
   }
 
   const entry = publishedEntries[index];
+  document.title = `${entry.title} | An Everlasting Draft`;
 
   if (addHistory) {
     history.pushState(
@@ -309,6 +311,7 @@ function closeEntry(addHistory = true) {
       "",
       location.pathname + location.search
     );
+  document.title = siteTitle;
   }
 
   document.getElementById("articleView").hidden = true;
