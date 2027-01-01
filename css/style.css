@@ -175,13 +175,10 @@
     }
 
     .read-more {
-      display: inline-block;
+      display: inline-flex;
       margin-top: 12px;
       color: var(--accent);
       font-size: 0.85rem;
-    }
-
-    .read-more {
       min-height: 44px;
       align-items: center;
       border-radius: 4px;
@@ -249,7 +246,6 @@
       }
     }
 
-
 .article-view {
   padding: 15px 0;
 }
@@ -279,13 +275,12 @@
 
 .article-content {
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.9;
+  font-size: 1.08rem;
+  line-height: 1.85;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  max-width: 65ch;
 }
-
-/* Article typography */
 
 .article-content > * {
   margin-bottom: 1.25rem;
@@ -314,6 +309,7 @@
 .article-content strong {
   color: var(--text);
   font-weight: 600;
+  margin-bottom: 1.35rem;
 }
 
 .article-content em {
@@ -363,9 +359,6 @@
   overflow-wrap: anywhere;
 }
 
-
-/* Article navigation */
-
 .article-navigation {
   display: flex;
   justify-content: space-between;
@@ -400,15 +393,19 @@
   }
 }
 
-/* Keyboard accessibility */
-
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-/* Nested code-block styling */
+.nav-links a,
+.theme-btn,
+.read-more,
+.back-btn,
+.article-nav-btn {
+  min-height: 44px;
+}
 
 .article-content pre code {
   display: block;
