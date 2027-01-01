@@ -412,3 +412,13 @@ a:focus-visible {
   padding: 0;
   background: transparent;
 }
+
+.entry-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 0.73rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
