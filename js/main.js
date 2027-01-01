@@ -51,6 +51,11 @@ const entries = [
         });
     }
 
+function getReadingTime(content) {
+  const text = content.replace(/<[^>]*>/g, " ");
+  const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
+}
 
 function sanitizeArticleHTML(html) {
   const parsed = new DOMParser().parseFromString(
@@ -140,19 +145,16 @@ function sanitizeArticleHTML(html) {
 }
     
 function renderEntries() {
-  // Display only published entries.
   const publishedEntries = entries
     .filter(entry => entry.published === true)
     .sort((a, b) => b.date.localeCompare(a.date));
 
-  // Handle an empty journal.
   if (publishedEntries.length === 0) {
     entriesContainer.textContent =
       "No entries have been published yet. Check back soon!";
     return;
   }
 
-  // Generate the journal entries.
   entriesContainer.replaceChildren();
 
   publishedEntries.forEach(entry => {
@@ -161,6 +163,11 @@ function renderEntries() {
 
     const date = document.createElement("p");
     date.className = "entry-date";
+
+    const readingTime = document.createElement("p");
+    readingTime.className = "entry-date";
+    readingTime.textContent = getReadingTime(entry.content);
+    article.append(date, title, excerpt, readingTime, readButton);
 
     const time = document.createElement("time");
     time.dateTime = entry.date;
