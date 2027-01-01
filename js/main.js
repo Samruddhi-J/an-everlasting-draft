@@ -143,11 +143,51 @@ function sanitizeArticleHTML(html) {
 
   return fragment;
 }
-    
-function renderEntries() {
+
+function renderCategoryFilters() {
+  const filtersContainer =
+    document.getElementById("categoryFilters");
+
   const publishedEntries = entries
-    .filter(entry => entry.published === true)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .filter(entry => entry.published === true);
+
+  const categories = [
+    "All",
+    ...new Set(publishedEntries.map(entry => entry.category))
+  ];
+
+  filtersContainer.replaceChildren();
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category-filter";
+    button.textContent = category;
+    button.type = "button";
+
+    if (category === selectedCategory) {
+      button.setAttribute("aria-pressed", "true");
+    } else {
+      button.setAttribute("aria-pressed", "false");
+    }
+
+    button.addEventListener("click", () => {
+      selectedCategory = category;
+      renderCategoryFilters();
+      renderEntries();
+    });
+
+    filtersContainer.appendChild(button);
+  });
+}
+
+function renderEntries() {
+const publishedEntries = entries
+  .filter(entry => entry.published === true)
+  .filter(entry =>
+    selectedCategory === "All" ||
+    entry.category === selectedCategory
+  )
+  .sort((a, b) => b.date.localeCompare(a.date));
 
   if (publishedEntries.length === 0) {
     entriesContainer.textContent =
@@ -331,5 +371,6 @@ if (savedTheme === "dark" || savedTheme === "light") {
     });
 
     updateThemeButton();
+    renderCategoryFilters()
     renderEntries();
     handleRoute();
